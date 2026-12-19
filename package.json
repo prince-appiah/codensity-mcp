@@ -1,18 +1,11 @@
 {
   "name": "@codensity/mcp",
   "version": "0.1.0",
+  "private": true,
   "description": "Remote MCP server that gives coding assistants read-only access to Codensity",
   "license": "MIT",
   "type": "module",
   "main": "./dist/main.js",
-  "files": [
-    "dist",
-    "LICENSE",
-    "README.md"
-  ],
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
