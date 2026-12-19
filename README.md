@@ -58,6 +58,10 @@ pnpm build
 CODENSITY_API_URL=http://localhost:3000 MCP_RESOURCE_URL=http://localhost:3100/mcp pnpm start
 ```
 
+## Contributing
+
+This repository is a read-only mirror. Open an issue rather than a pull request.
+
 ## License
 
 MIT
