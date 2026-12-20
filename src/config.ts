@@ -23,8 +23,14 @@ function readPort(env: NodeJS.ProcessEnv): number {
 
 export function readConfig(env: NodeJS.ProcessEnv): McpConfig {
   const apiUrl = new URL(readUrl(env, "CODENSITY_API_URL")).origin;
+  const authUrl = env.CODENSITY_AUTH_URL ? new URL(readUrl(env, "CODENSITY_AUTH_URL")).origin : apiUrl;
   const resourceUrl = readUrl(env, "MCP_RESOURCE_URL");
-  const issuer = `${apiUrl}/api/auth`;
 
-  return { apiUrl, resourceUrl, issuer, jwksUrl: `${issuer}/jwks`, port: readPort(env) };
+  return {
+    apiUrl,
+    resourceUrl,
+    issuer: `${authUrl}/api/auth`,
+    jwksUrl: `${apiUrl}/api/auth/jwks`,
+    port: readPort(env),
+  };
 }
