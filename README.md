@@ -4,11 +4,14 @@ A remote MCP server that gives coding assistants read-only access to your Codens
 
 ## Environment
 
-| Variable            | Required | Example                     |
-| ------------------- | -------- | --------------------------- |
-| `CODENSITY_API_URL` | yes      | `http://localhost:3000`     |
-| `MCP_RESOURCE_URL`  | yes      | `http://localhost:3100/mcp` |
-| `PORT`              | no       | `3100` (default)            |
+| Variable             | Required | Example                     |
+| -------------------- | -------- | --------------------------- |
+| `CODENSITY_API_URL`  | yes      | `http://localhost:3000`     |
+| `CODENSITY_AUTH_URL` | no       | `http://localhost:3001`     |
+| `MCP_RESOURCE_URL`   | yes      | `http://localhost:3100/mcp` |
+| `PORT`               | no       | `3100` (default)            |
+
+`CODENSITY_AUTH_URL` is the origin that signs users in, when it differs from the API's. It defaults to `CODENSITY_API_URL`.
 
 `MCP_RESOURCE_URL` is the public URL of this server's `/mcp` endpoint.
 
